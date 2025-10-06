@@ -84,11 +84,12 @@ def send_thread(controller):
         # Calculate the combined throttle/brake value
         throttle_brake = controller.get_combined_throttle_brake()
         steer = controller.axes_values['steer']
+        # steer = 2 * controller.axes_values['steer'] #Arsany
 
         # Display more frequently (every 10 frames = 10Hz)
-        if rk.frame % 10 == 0:
+        # if rk.frame % 10 == 0:
             # Modified to make it clearer what's being sent
-            print(f'SENDING TO OPENPILOT: throttle_brake={round(throttle_brake, 3)}, steer={round(steer, 3)}')
+        #    print(f'SENDING TO OPENPILOT: throttle_brake={round(throttle_brake, 3)}, steer={round(steer, 3)}')
 
         joystick_msg = messaging.new_message('testJoystick')
         joystick_msg.valid = True
@@ -100,8 +101,10 @@ def send_thread(controller):
             float(steer)            # Explicit conversion to Python float
         ]
 
+        # print(joystick_msg.testJoystick.axes)
         pm.send('testJoystick', joystick_msg)
         rk.keep_time()
+
 
 def zmq_control_thread(controller):
     Params().put_bool('JoystickDebugMode', True)

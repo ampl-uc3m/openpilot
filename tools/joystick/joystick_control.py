@@ -92,7 +92,7 @@ class Joystick:
 
 
 def send_thread(joystick):
-  # pm = messaging.PubMaster(['testJoystick'])
+  # pm = messaging.PubMaster(['testJoystick']) #Arsany
 
   rk = Ratekeeper(100, print_delay_threshold=None)
 
@@ -103,8 +103,9 @@ def send_thread(joystick):
     joystick_msg = messaging.new_message('testJoystick')
     joystick_msg.valid = True
     joystick_msg.testJoystick.axes = [joystick.axes_values[ax] for ax in joystick.axes_order]
+    # print(joystick_msg.testJoystick.axes)
 
-    # pm.send('testJoystick', joystick_msg)
+    # pm.send('testJoystick', joystick_msg) #Arsany
 
     rk.keep_time()
 

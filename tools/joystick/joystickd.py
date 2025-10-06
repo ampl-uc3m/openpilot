@@ -10,7 +10,7 @@ from openpilot.common.swaglog import cloudlog
 from openpilot.selfdrive.controls.lib.vehicle_model import VehicleModel
 
 LongCtrlState = car.CarControl.Actuators.LongControlState
-MAX_LAT_ACCEL = 2.5
+MAX_LAT_ACCEL = 2.5 #Arsany: max Steering Acceleration innitially 2.5
 
 
 def joystickd_thread():
@@ -30,7 +30,7 @@ def joystickd_thread():
     cc_msg.valid = True
     CC = cc_msg.carControl
     CC.enabled = sm['selfdriveState'].enabled
-    CC.latActive = sm['selfdriveState'].active and not sm['carState'].steerFaultTemporary and not sm['carState'].steerFaultPermanent
+    CC.latActive = sm['selfdriveState'].active #and not sm['carState'].steerFaultTemporary and not sm['carState'].steerFaultPermanent #Arsany
     CC.longActive = CC.enabled and not any(e.overrideLongitudinal for e in sm['onroadEvents']) and CP.openpilotLongitudinalControl
     CC.cruiseControl.cancel = sm['carState'].cruiseState.enabled and (not CC.enabled or not CP.pcmCruise)
     CC.hudControl.leadDistanceBars = 2
@@ -46,7 +46,8 @@ def joystickd_thread():
       joystick_axes = [0.0, 0.0]
 
     if CC.longActive:
-      actuators.accel = 4.0 * float(np.clip(joystick_axes[0], -1, 1))
+      actuators.accel = 4.0 * float(np.clip(joystick_axes[0], -1, 1)) #Arsany: consider changing to: actuators.accel = joystick_axis_y   # desired accel in m/s²
+      #Arsany: consider adding: actuators.speed = joystick_axis_throttle  # optional: desired v_ego
       actuators.longControlState = LongCtrlState.pid #if sm['carState'].vEgo > CP.vEgoStopping else LongCtrlState.stopping
 
     #if CC.longActive:
@@ -59,12 +60,20 @@ def joystickd_thread():
     #    actuators.longControlState = LongCtrlState.stopping
 
     if CC.latActive:
-      max_curvature = MAX_LAT_ACCEL / max(sm['carState'].vEgo ** 2, 5)
-      max_angle = math.degrees(VM.get_steer_from_curvature(max_curvature, sm['carState'].vEgo, sm['liveParameters'].roll))
+      max_curvature = MAX_LAT_ACCEL #/ max(sm['carState'].vEgo ** 2, 5) #Arsany: max Steering Acceleration
+      max_angle = 384 #math.degrees(VM.get_steer_from_curvature(max_curvature, sm['carState'].vEgo, sm['liveParameters'].roll)) #Arsany
 
-      actuators.steer = float(np.clip(joystick_axes[1], -1, 1))
+      actuators.steer = float(np.clip(joystick_axes[1], -1, 1)) #Arsany: consider changing to: actuators.steer = joystick_axis_x   # normalized [-1, 1] or degrees
       actuators.steeringAngleDeg, actuators.curvature = actuators.steer * max_angle, actuators.steer * -max_curvature
 
+      # print("max_curvature: ", max_curvature)
+      # print("max_angle: ", max_curvature)
+
+      # print("actuators_steer: ", actuators.steer)
+      # print("actuators_curvature: ", actuators.curvature)
+      # print("actuators_steering_angle_deg: ", actuators.steeringAngleDeg)
+
+    # print("actuators.steer", actuators.steer )
     pm.send('carControl', cc_msg)
 
     cs_msg = messaging.new_message('controlsState')
