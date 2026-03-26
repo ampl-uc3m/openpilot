@@ -13,7 +13,7 @@
         "language": "c++",
         "name": "opendbc.can.parser_pyx",
         "sources": [
-            "/home/openpilot/openpilot/opendbc_repo/opendbc/can/parser_pyx.pyx"
+            "/home/gcordova/Escritorio/openpilot/opendbc_repo/opendbc/can/parser_pyx.pyx"
         ]
     },
     "module_name": "opendbc.can.parser_pyx"

@@ -13,7 +13,7 @@
         "language": "c++",
         "name": "opendbc.can.packer_pyx",
         "sources": [
-            "/home/openpilot/openpilot/opendbc_repo/opendbc/can/packer_pyx.pyx"
+            "/home/gcordova/Escritorio/openpilot/opendbc_repo/opendbc/can/packer_pyx.pyx"
         ]
     },
     "module_name": "opendbc.can.packer_pyx"

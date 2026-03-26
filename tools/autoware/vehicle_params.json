@@ -1,0 +1,19 @@
+{
+  "vehicle": {
+    "name": "Hyundai Ioniq 5 2022",
+    "platform": "E-GMP",
+    "mass": 1948,
+    "wheelbase": 2.97,
+    "steering_ratio": 14.26,
+    "max_steer_angle_wheel_rad": 0.7,
+    "max_steering_wheel_angle_deg": 600.0
+  },
+  "physics": {
+    "acc_time_delay": 0.12,
+    "acc_time_constant": 0.14,
+    "steer_time_delay": 0.10,
+    "steer_time_constant": 0.08,
+    "steer_rate_lim": 4.0,
+    "vel_lim": 51.3
+  }
+}
