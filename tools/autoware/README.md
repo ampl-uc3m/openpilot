@@ -137,10 +137,10 @@ El simulador es el componente de mayor complejidad técnica, diseñado para actu
 
 ### A. Núcleo de Física y Dinámica
 *   **Cinemática de Ackermann**: A diferencia de los modelos de punto masa, este simulador calcula el `yawRate` (guiñada) como una función no lineal del ángulo de la rueda y la velocidad, respetando la geometría del Ioniq 5.
-*   **Integración Numérica de Alto Orden (RK4)**: 
-    *   Utiliza un algoritmo de **Runge-Kutta de 4º orden** para resolver el sistema de ecuaciones diferenciales. 
-    *   Este método evalúa la pendiente del sistema en cuatro puntos por cada paso de tiempo ($dt=0.01s$), eliminando los errores de deriva acumulativos típicos de la integración de Euler y permitiendo una simulación estable incluso en maniobras de giro agresivas.
-*   **Dinámica de Actuadores**: Implementa funciones de transferencia de primer orden para la dirección y la aceleración, simulando que los motores físicos tienen una inercia y no pueden alcanzar su objetivo de forma instantánea.
+*   **Integración Numérica Estándar (Euler)**: 
+    *   Utiliza un algoritmo de **integración de Euler** para resolver el sistema de ecuaciones diferenciales en tiempo real ($dt=0.01s$). 
+    *   Este método prioriza la velocidad de ejecución y la simplicidad computacional, proporcionando una respuesta inmediata necesaria para la validación de la lógica de control en entornos de simulación sincronizados.
+*   **Dinámica de Actuadores**: Implementa funciones de transferencia para la dirección, mientras que la aceleración se acopla directamente al vector de estado tras el retardo, simulando la respuesta longitudinal de un vehículo eléctrico de alta potencia.
 
 ### B. Gestión de Latencia y Retrasos (Delay Modeling)
 *   **Buffer de Actuación**: Mediante el uso de colas de datos (`collections.deque`), el simulador introduce un retraso artificial configurable (0.1s) entre la recepción de la orden y su ejecución física. 
